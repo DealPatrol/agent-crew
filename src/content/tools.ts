@@ -1,0 +1,17 @@
+export const toolOptions = [
+  "Gmail",
+  "Outlook",
+  "HubSpot",
+  "Salesforce",
+  "GoHighLevel",
+  "Jobber",
+  "ServiceTitan",
+  "Housecall Pro",
+  "QuickBooks",
+  "Xero",
+  "Google Sheets",
+  "Google Business Profile",
+  "Clio",
+  "Calendly",
+  "Slack",
+] as const;
