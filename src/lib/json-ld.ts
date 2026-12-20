@@ -1,4 +1,4 @@
-import { absoluteUrl, brand, siteUrl } from "@/config/brand";
+import { absoluteUrl, brand, contactEmail, siteUrl } from "@/config/brand";
 import type { Agent } from "@/content/agents";
 import { faqs } from "@/content/faq";
 import type { Industry } from "@/content/industries";
@@ -6,10 +6,14 @@ import { plans } from "@/content/pricing";
 
 function organization() {
   return {
-    "@type": "Organization",
+    "@type": ["Organization", "ProfessionalService"],
     "@id": `${siteUrl}/#organization`,
     name: brand.name,
     url: siteUrl,
+    description: brand.description,
+    image: absoluteUrl("/opengraph-image"),
+    priceRange: `$${plans[0].price}-$${plans[plans.length - 1].price}/mo`,
+    ...(contactEmail ? { email: contactEmail } : {}),
     founder: {
       "@type": "Person",
       name: brand.owner,
@@ -42,6 +46,11 @@ export function homeJsonLd() {
         url: siteUrl,
         provider: { "@id": `${siteUrl}/#organization` },
         offers: offers(),
+        potentialAction: {
+          "@type": "Action",
+          name: "Get a crew plan",
+          target: absoluteUrl("/intake"),
+        },
       },
       {
         "@type": "FAQPage",

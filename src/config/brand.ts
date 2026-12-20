@@ -12,6 +12,18 @@ export const siteUrl =
     ? configuredSiteUrl
     : "https://agentcrew.example";
 
+/**
+ * Public reply-to address shown to visitors, for example when the intake could
+ * not be delivered automatically. Set NEXT_PUBLIC_CONTACT_EMAIL in Vercel.
+ * Null when unset, so the site never shows a made-up address.
+ */
+const configuredContact = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "";
+export const contactEmail: string | null = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
+  configuredContact,
+)
+  ? configuredContact
+  : null;
+
 export function absoluteUrl(path = "/"): string {
   if (!path.startsWith("/")) return `${siteUrl}/${path}`;
   return `${siteUrl}${path}`;
@@ -24,9 +36,9 @@ export const brand = {
     "Done-for-you AI agents for small businesses. Inbox, follow-up, CRM, invoices, reviews, and research — set up on your tools in 7 days.",
   hero: "Hire an AI team that does the busywork — set up for you in 7 days",
   setupDays: 7,
-  contentUpdated: "2026-12-08",
+  contentUpdated: "2026-12-20",
   guarantee:
-    "If your crew is not working inside your tools within 7 days of the kickoff call, the first month is free. The clock starts once we have the access we agreed on the call. If a tool cannot be connected, we say so before the clock starts.",
+    "If your crew is not working inside your tools within 7 days of kickoff, the first month is free. The clock starts once we have the access we agreed in writing. If a tool cannot be connected, we say so before the clock starts.",
   sisterBrands: [
     {
       name: "Front Porch Growth",

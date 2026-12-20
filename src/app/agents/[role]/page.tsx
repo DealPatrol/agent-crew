@@ -20,12 +20,14 @@ export async function generateMetadata({
   const { role } = await params;
   const agent = getAgent(role);
   if (!agent) return { title: "Crew role" };
-  const description = `${agent.title}: ${agent.strapline} Set up by ${brand.name}. Nothing sends until you approve it.`;
+  const title = `AI ${agent.title} for small businesses`;
+  const description = `${agent.strapline} A done-for-you AI ${agent.title} from ${brand.name}, set up on ${agent.tools.slice(0, 3).join(", ")}. Nothing sends until you approve it.`;
   return {
-    title: agent.title,
+    title,
     description,
     alternates: { canonical: `/agents/${agent.slug}` },
-    openGraph: { title: agent.title, description },
+    openGraph: { title, description, url: `/agents/${agent.slug}` },
+    twitter: { title, description },
   };
 }
 
@@ -118,7 +120,7 @@ export default async function AgentPage({ params }: PageProps<"/agents/[role]">)
       </article>
       <CtaBand
         title={`Hire the ${agent.title}.`}
-        body="Tell us the task on the intake form. We will confirm on a 15-minute call whether this role, or a pair of them, is the right hire."
+        body="Name the task on the intake form. You see right away whether this role, or a pair of them, fits, and a written scope follows by email. No sales call."
       />
     </>
   );

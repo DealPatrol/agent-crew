@@ -42,29 +42,26 @@ export default function HomePage() {
         <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)] lg:items-end">
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] text-forest uppercase">
-              Done for you · live in {brand.setupDays} days
+              Done for you · live in {brand.setupDays} days · no sales call
             </p>
             <h1 className="mt-4 max-w-3xl font-serif text-[2.6rem] leading-[1.05] tracking-tight text-ink sm:text-6xl">
               {brand.hero}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
-              {brand.name} is a hired team of AI agents that works inside the
-              tools you already use. Inbox, follow-up, CRM, invoices, reviews,
-              research, and the data entry in between. You approve anything that
-              sends.
+              Not a phone bot and not another app to learn. {brand.name} is a
+              hired team of AI agents for the back office, set up inside the
+              tools you already use: inbox, lead follow-up, CRM, invoices,
+              reviews, and research. You approve anything that sends.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <ButtonLink href="/intake">Start the intake</ButtonLink>
-              <ButtonLink href="/#crew" variant="ghost">
-                See the crew
+              <ButtonLink href="/intake">Get my crew plan</ButtonLink>
+              <ButtonLink href="/task-audit" variant="ghost">
+                Estimate the hours first
               </ButtonLink>
             </div>
             <p className="mt-4 text-sm text-muted">
-              Or{" "}
-              <Link href="/task-audit" className="font-semibold text-forest underline decoration-forest/30 underline-offset-4">
-                estimate the hours
-              </Link>{" "}
-              before you talk to anyone.
+              Name three tasks. See the suggested crew and price on the spot,
+              from {formatMonthly(plans[0].price)}/mo. Written scope by email.
             </p>
           </div>
 
@@ -198,7 +195,7 @@ export default function HomePage() {
             How it works
           </p>
           <h2 className="mt-3 max-w-2xl font-serif text-4xl tracking-tight sm:text-5xl">
-            A short call, then the setup is on us.
+            Send the tasks. Get a written plan. The setup is on us.
           </h2>
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {steps.map((step) => (
@@ -224,7 +221,7 @@ export default function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.18em] text-forest uppercase">
-              Results
+              Examples
             </p>
             <h2 className="mt-3 font-serif text-4xl tracking-tight sm:text-5xl">
               What the work looks like
@@ -273,8 +270,8 @@ export default function HomePage() {
           </h2>
           <p className="mt-4 text-base leading-7 text-muted">
             Prices are display only, in US dollars. This site does not take
-            payment. Pick a tier on the intake form and we confirm scope on the
-            call before anything is billed.
+            payment. Pick a tier on the intake form and we confirm scope in
+            writing before anything is billed.
           </p>
         </div>
         <div className="mt-10 grid gap-5 lg:grid-cols-3">

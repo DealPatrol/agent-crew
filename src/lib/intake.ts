@@ -104,9 +104,10 @@ export function validateIntake(payload: IntakePayload): IntakeDecision {
     errors.email = "Enter a real email address.";
   }
 
+  // Phone is optional: the plan and the scope go out by email.
   const digits = phone.replace(/\D/g, "");
-  if (digits.length < 7 || digits.length > 15) {
-    errors.phone = "Enter a phone number we can call.";
+  if (phone && (digits.length < 7 || digits.length > 15)) {
+    errors.phone = "Check the phone number, or leave it blank.";
   }
 
   if (tools.length < 2) {

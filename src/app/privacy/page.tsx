@@ -41,7 +41,7 @@ export default function PrivacyPage() {
           This marketing site does not run analytics cookies and does not ask
           for passwords to your tools. Tool access, if you hire a crew, is
           granted by your own admin inside the accounts you already use, and
-          only for the workflows you approve on the kickoff call.
+          only for the workflows you approve in the written scope.
         </p>
         <h2 className="font-serif text-2xl text-ink">A hired crew</h2>
         <p>

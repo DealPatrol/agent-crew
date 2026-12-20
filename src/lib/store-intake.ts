@@ -1,8 +1,9 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { brand } from "@/config/brand";
+import { brand, contactEmail } from "@/config/brand";
 import { getPlan } from "@/content/pricing";
+import { buildCrewPlan, crewPlanText, splitTasks } from "@/lib/crew-plan";
 import type { IntakeData } from "@/lib/intake";
 
 export type IntakeRecord = IntakeData & {
@@ -62,23 +63,30 @@ async function storeNeon(record: IntakeRecord): Promise<void> {
   `;
 }
 
-export async function persistIntake(record: IntakeRecord): Promise<void> {
-  try {
-    if (process.env.DATABASE_URL) {
+/**
+ * Stores the submission. Returns true only when it landed somewhere that
+ * lasts. On Vercel the file system does not keep files between requests, so
+ * the JSON file is used only for local development and never counts there.
+ */
+export async function persistIntake(record: IntakeRecord): Promise<boolean> {
+  if (process.env.DATABASE_URL) {
+    try {
       await storeNeon(record);
-      return;
+      return true;
+    } catch (error) {
+      console.error("[intake] database store failed", error);
     }
+  }
+
+  console.log("[intake] unstored submission", JSON.stringify(record));
+  if (process.env.VERCEL) return false;
+
+  try {
     await storeJson(record);
+    return true;
   } catch (error) {
-    console.error("[intake] store failed", error);
-    console.log("[intake] unstored submission", JSON.stringify(record));
-    if (process.env.DATABASE_URL) {
-      try {
-        await storeJson(record);
-      } catch (fallbackError) {
-        console.error("[intake] json fallback failed", fallbackError);
-      }
-    }
+    console.error("[intake] json store failed", error);
+    return false;
   }
 }
 
@@ -89,7 +97,7 @@ function emailBody(record: IntakeRecord): string {
     "",
     `Business: ${record.business}`,
     `Email: ${record.email}`,
-    `Phone: ${record.phone}`,
+    `Phone: ${record.phone || "Not given"}`,
     `Plan: ${plan ? plan.name : "Not chosen"}`,
     `Source: ${record.source ?? "website"}`,
     `Received: ${record.createdAt}`,
@@ -100,17 +108,41 @@ function emailBody(record: IntakeRecord): string {
     "Tasks:",
     record.tasks,
     "",
+    "Plan the visitor saw on screen:",
+    crewPlanText(buildCrewPlan(splitTasks(record.tasks), record.plan)),
+    "",
+    "Reply to this email to answer them. No call needed.",
+    "",
     `Id: ${record.id}`,
   ].join("\n");
 }
 
-export async function notifyIntake(record: IntakeRecord): Promise<void> {
+function visitorBody(record: IntakeRecord): string {
+  return [
+    `Thanks for sending your tasks to ${brand.name}.`,
+    "",
+    "Here is the plan you saw on screen, so you have it in writing:",
+    "",
+    crewPlanText(buildCrewPlan(splitTasks(record.tasks), record.plan)),
+    "",
+    "Reply to this email with anything we should know. Nothing is billed until you approve a written scope.",
+  ].join("\n");
+}
+
+/**
+ * Emails the operator. Returns true only when Resend accepted the message.
+ * With INTAKE_VISITOR_COPY=1 and a verified sender domain (not
+ * onboarding@resend.dev), the visitor also gets a copy of their plan, with
+ * replies going to the operator. Off by default: anyone can type any address
+ * into a public form.
+ */
+export async function notifyIntake(record: IntakeRecord): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.INTAKE_TO_EMAIL;
   if (!key || !to) {
     console.log("[intake] email not configured, submission follows");
     console.log(JSON.stringify(record));
-    return;
+    return false;
   }
 
   try {
@@ -128,9 +160,23 @@ export async function notifyIntake(record: IntakeRecord): Promise<void> {
     if (error) {
       console.error("[intake] resend error", error);
       console.log(JSON.stringify(record));
+      return false;
     }
+
+    if (process.env.INTAKE_VISITOR_COPY === "1" && !/resend\.dev/i.test(from)) {
+      const copy = await resend.emails.send({
+        from,
+        to: [record.email],
+        replyTo: contactEmail ?? to,
+        subject: `Your ${brand.name} plan`,
+        text: visitorBody(record),
+      });
+      if (copy.error) console.error("[intake] visitor copy failed", copy.error);
+    }
+    return true;
   } catch (error) {
     console.error("[intake] resend threw", error);
     console.log(JSON.stringify(record));
+    return false;
   }
 }

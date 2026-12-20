@@ -118,7 +118,7 @@ export const agents = [
       "The Monday note lists stalled deals without asking anyone to export a spreadsheet.",
     ],
     approval:
-      "CRM writes happen only in the fields you approve on the kickoff call. The steward does not delete records or change prices.",
+      "CRM writes happen only in the fields you approve in the written scope. The steward does not delete records or change prices.",
     industries: [
       "hvac",
       "plumbing",

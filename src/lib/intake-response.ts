@@ -1,4 +1,6 @@
-import { brand } from "@/config/brand";
+import { brand, contactEmail } from "@/config/brand";
+import { buildCrewPlan, crewPlanText, splitTasks } from "@/lib/crew-plan";
+import type { IntakeData } from "@/lib/intake";
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (character) => {
@@ -41,11 +43,34 @@ function page(title: string, body: string): string {
 </html>`;
 }
 
-export function intakeSuccessHtml(): string {
+/** Shown when the browser posts the form without JavaScript. */
+export function intakeSuccessHtml(data: IntakeData | null, delivered: boolean): string {
+  const planText = data
+    ? crewPlanText(buildCrewPlan(splitTasks(data.tasks), data.plan))
+    : "";
+  const planBlock = planText
+    ? `<h2>Your crew plan</h2><pre style="white-space:pre-wrap;font-family:inherit;background:#fffdf8;border:1px solid #ddd5c4;border-radius:12px;padding:1rem">${escapeHtml(planText)}</pre>`
+    : "";
+
+  if (delivered) {
+    return page(
+      "We have it",
+      `<p>Your tasks are in. We reply by email with a written scope. No call needed, and nothing is billed from this form.</p>
+       ${planBlock}
+       <p><a href="/">Back to the site</a></p>`,
+    );
+  }
+
+  const mail =
+    contactEmail && data
+      ? `<p><a href="mailto:${escapeHtml(contactEmail)}?subject=${encodeURIComponent(`${brand.name} intake: ${data.business}`)}&body=${encodeURIComponent(`${data.business}\n${data.email}\n\nTools: ${data.tools}\n\nTasks:\n${data.tasks}\n\n${planText}`)}">Email these details to ${escapeHtml(contactEmail)}</a></p>`
+      : "";
   return page(
-    "We have it",
-    `<p>The intake is in. The next step is a 15-minute call to confirm which roles fit and which tools we connect.</p>
-     <p><a href="/">Back to the site</a></p>`,
+    "Almost there",
+    `<p>Your plan is below, but our inbox did not confirm it received your details. Please send them by email so they are not lost.</p>
+     ${mail || "<p>Please keep a copy of the plan below and try the form again later.</p>"}
+     ${planBlock}
+     <p><a href="/intake">Return to the form</a></p>`,
   );
 }
 

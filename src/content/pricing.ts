@@ -39,7 +39,7 @@ export const plans = [
     blurb: "All six roles, plus one custom workflow.",
     includes: [
       "All 6 crew roles",
-      "One custom workflow scoped on the call",
+      "One custom workflow, scoped in writing",
       "Setup on the tools you already use",
       "Drafts wait until a person approves a send",
       "A weekly written report",

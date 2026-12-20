@@ -3,7 +3,7 @@ import { ButtonLink } from "@/components/button-link";
 
 export function CtaBand({
   title = "Tell us the three tasks. We will tell you which crew fits.",
-  body = "A 15-minute call. Then we set the agents up on the tools you already use. Nothing sends until a person on your team approves it.",
+  body = "No sales call. Send the tasks, see your suggested crew and price on the spot, and get a written scope by email. Nothing sends until a person on your team approves it.",
 }: {
   title?: string;
   body?: string;
@@ -20,7 +20,7 @@ export function CtaBand({
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/intake" variant="brass">
-            Start the intake
+            Get my crew plan
           </ButtonLink>
           <ButtonLink
             href="/task-audit"

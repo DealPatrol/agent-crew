@@ -10,6 +10,17 @@ import { Crumbs } from "@/components/crumbs";
 import { JsonLd } from "@/components/json-ld";
 import { industryJsonLd } from "@/lib/json-ld";
 
+const audience: Record<string, string> = {
+  hvac: "HVAC companies",
+  plumbing: "plumbing companies",
+  roofing: "roofing companies",
+  "law-firms": "law firms",
+  "real-estate": "real estate teams",
+  insurance: "insurance agencies",
+  dental: "dental offices",
+  accounting: "accounting firms",
+};
+
 export function generateStaticParams() {
   return industries.map((industry) => ({ industry: industry.slug }));
 }
@@ -20,12 +31,14 @@ export async function generateMetadata({
   const { industry: slug } = await params;
   const industry = getIndustry(slug);
   if (!industry) return { title: "Industry" };
-  const description = `${brand.name} for ${industry.name}: ${industry.strapline}`;
+  const title = `AI back-office agents for ${audience[industry.slug] ?? industry.name}`;
+  const description = `${industry.strapline} Done-for-you AI back office from ${brand.name}, set up on ${industry.tools.slice(0, 3).join(", ")}.`;
   return {
-    title: industry.name,
+    title,
     description,
     alternates: { canonical: `/industries/${industry.slug}` },
-    openGraph: { title: `${brand.name} for ${industry.name}`, description },
+    openGraph: { title, description, url: `/industries/${industry.slug}` },
+    twitter: { title, description },
   };
 }
 
@@ -113,7 +126,7 @@ export default async function IndustryPage({
       </article>
       <CtaBand
         title={`Scope a crew for ${industry.name}.`}
-        body="Name the tools and the top three jobs on the intake form. The 15-minute call is where we match them to roles."
+        body="Name the tools and the top three jobs on the intake form. You see which roles take them and the monthly price right away, then a written scope by email."
       />
     </>
   );

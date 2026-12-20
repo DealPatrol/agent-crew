@@ -25,7 +25,9 @@ export async function POST(request: Request) {
   );
 
   if (crossSite(request)) {
-    return isJson ? Response.json({ ok: true }) : html(intakeSuccessHtml(), 200);
+    return isJson
+      ? Response.json({ ok: true, delivered: true })
+      : html(intakeSuccessHtml(null, true), 200);
   }
 
   let payload;
@@ -56,14 +58,29 @@ export async function POST(request: Request) {
       : html(intakeErrorHtml(decision.errors), 400);
   }
 
-  if (!decision.spam) {
-    const record = {
-      ...decision.data,
-      id: crypto.randomUUID(),
-      createdAt: new Date().toISOString(),
-    };
-    await Promise.all([persistIntake(record), notifyIntake(record)]);
+  if (decision.spam) {
+    return isJson
+      ? Response.json({ ok: true, delivered: true })
+      : html(intakeSuccessHtml(null, true), 200);
   }
 
-  return isJson ? Response.json({ ok: true }) : html(intakeSuccessHtml(), 200);
+  const record = {
+    ...decision.data,
+    id: crypto.randomUUID(),
+    createdAt: new Date().toISOString(),
+  };
+  const [stored, emailed] = await Promise.all([
+    persistIntake(record),
+    notifyIntake(record),
+  ]);
+  // "delivered" is true only when the lead reached an inbox or a database.
+  // The browser uses it to show the visitor an honest fallback.
+  const delivered = stored || emailed;
+  if (!delivered) {
+    console.error("[intake] NOT DELIVERED: set RESEND_API_KEY + INTAKE_TO_EMAIL or DATABASE_URL");
+  }
+
+  return isJson
+    ? Response.json({ ok: true, delivered })
+    : html(intakeSuccessHtml(decision.data, delivered), 200);
 }

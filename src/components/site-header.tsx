@@ -48,7 +48,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </DetailsMenu>
-          <ButtonLink href="/intake">Hire the crew</ButtonLink>
+          <ButtonLink href="/intake">Get my crew plan</ButtonLink>
         </nav>
 
         <DetailsMenu
@@ -81,7 +81,7 @@ export function SiteHeader() {
             ))}
             <div className="px-3 pt-3">
               <ButtonLink href="/intake" className="w-full">
-                Hire the crew
+                Get my crew plan
               </ButtonLink>
             </div>
           </div>

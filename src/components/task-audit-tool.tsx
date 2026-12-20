@@ -180,15 +180,15 @@ export function TaskAuditTool() {
         {summary.weeklyHours > 60 ? (
           <p className="mt-4 text-sm leading-6 text-brass-soft">
             That is more than a person-and-a-half of desk time. The number still
-            runs. The call is where we see what six agents can actually hold.
+            runs. The written scope says what six agents can actually hold.
           </p>
         ) : null}
 
         {plan ? (
           <p className="mt-4 text-sm leading-6">
             {summary.rows.length} task{summary.rows.length === 1 ? "" : "s"} usually
-            fits the {plan.name} ({plan.agents} agents). The call is where the
-            roles get locked.
+            fits the {plan.name} ({plan.agents} agents). The written scope locks
+            the roles.
           </p>
         ) : (
           <p className="mt-4 text-sm leading-6 text-paper/75">
@@ -201,11 +201,11 @@ export function TaskAuditTool() {
           href={summary.rows.length > 0 ? `/intake?${intake.toString()}` : "/intake"}
           className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brass-soft px-5 text-sm font-semibold text-ink"
         >
-          {summary.rows.length > 0 ? "Send the top tasks to intake" : "Go to intake"}
+          {summary.rows.length > 0 ? "Turn this into a crew plan" : "Go to intake"}
         </a>
         {summary.rows.length > 3 ? (
           <p className="mt-3 text-xs leading-5 text-paper/70">
-            Intake takes the three largest tasks. Bring the rest of the list to the call.
+            Intake takes the three largest tasks. List the rest when you reply to the scope email.
           </p>
         ) : null}
       </aside>

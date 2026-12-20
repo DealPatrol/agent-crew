@@ -20,8 +20,8 @@ export default function TermsPage() {
         <p>
           These terms cover {brand.name}, a done-for-you service run by{" "}
           {brand.owner}. They are plain language for owners deciding whether to
-          book a call. They are not a substitute for a contract your lawyer
-          reviews, and a written agreement from the kickoff call controls if it
+          send an intake. They are not a substitute for a contract your lawyer
+          reviews, and the written scope we agree by email controls if it
           conflicts with this page.
         </p>
         <h2 className="font-serif text-2xl text-ink">The service</h2>
@@ -30,7 +30,7 @@ export default function TermsPage() {
           already use: inbox triage, lead follow-up, CRM updates, invoice
           reminders, review requests, research, reporting, social drafts, and
           data entry. You choose two, four, or six roles. Full Crew also
-          includes one custom workflow scoped on the call.
+          includes one custom workflow scoped in writing.
         </p>
         <h2 className="font-serif text-2xl text-ink">Setup and the guarantee</h2>
         <p>{brand.guarantee}</p>
@@ -52,7 +52,7 @@ export default function TermsPage() {
         <p>
           Display prices are {plans.map((plan) => `${plan.name} ${formatMonthly(plan.price)} per month`).join(", ")}
           . This website does not take payment and does not start a
-          subscription. Scope and billing are confirmed on the call. The
+          subscription. Scope and billing are confirmed in writing before anything is billed. The
           service is month to month. Cancel before the next billing date and
           you are not billed again. There is no annual contract.
         </p>

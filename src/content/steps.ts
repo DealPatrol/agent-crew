@@ -1,13 +1,13 @@
 export const steps = [
   {
     n: "01",
-    title: "A 15-minute call",
-    body: "You name the tools and the three tasks that eat the week. We tell you which roles fit, and what access we need.",
+    title: "Send the tasks, get a plan",
+    body: "Name the tools and the three tasks that eat the week. You see a suggested crew and price on the spot, then a written scope by email: which roles fit and what access we need. No sales call.",
   },
   {
     n: "02",
     title: "We set it up on your tools",
-    body: "The crew is configured inside the accounts you already use. You keep the logins. It is working within 7 days of the access we agreed on the call.",
+    body: "The crew is configured inside the accounts you already use. You keep the logins. It is working within 7 days of the access we agree in writing.",
   },
   {
     n: "03",

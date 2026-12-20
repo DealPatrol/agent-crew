@@ -7,8 +7,8 @@ import { steps } from "@/content/steps";
 import { IntakeForm, type IntakeInitial } from "@/components/intake-form";
 
 export const metadata: Metadata = {
-  title: "Intake",
-  description: `Tell ${brand.name} your business, the tools you use, and the top tasks to automate. A 15-minute call comes next. Nothing is billed from this form.`,
+  title: "Get a crew plan",
+  description: `Tell ${brand.name} the tools you use and the top tasks to automate. See a suggested AI crew and price right away, then get a written scope by email. No sales call.`,
   alternates: { canonical: "/intake" },
 };
 
@@ -41,10 +41,11 @@ export default function IntakePage({ searchParams }: PageProps<"/intake">) {
         Intake
       </p>
       <h1 className="mt-3 max-w-2xl font-serif text-5xl tracking-tight">
-        Tell us the work. We will bring a crew.
+        Tell us the work. See your crew plan in a minute.
       </h1>
       <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-        Business, tools, and the top tasks. That is enough for a 15-minute call.
+        Business, tools, and the top tasks. You see a suggested crew and price as
+        soon as you send, then a written scope by email. No sales call.
         Not sure which tasks are worth it?{" "}
         <Link href="/task-audit" className="font-semibold text-forest underline decoration-forest/30 underline-offset-4">
           Run the free task audit
