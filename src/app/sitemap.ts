@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = brand.contentUpdated;
   const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
+    { path: "/recovery", priority: 0.9, changeFrequency: "monthly" },
     { path: "/task-audit", priority: 0.8, changeFrequency: "monthly" },
     { path: "/intake", priority: 0.7, changeFrequency: "monthly" },
     { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },

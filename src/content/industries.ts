@@ -371,6 +371,150 @@ export const industries = [
     boundary:
       "The crew does not prepare a return, choose a position, or tell a client what they owe. That stays with the CPA. Notices are flagged for a person.",
   },
+  {
+    slug: "cleaners",
+    name: "Cleaners",
+    strapline: "Open quotes, unpaid cleans, and a morning list before the first crew leaves.",
+    summary:
+      "A cleaning company lives on recurring work and quotes that never got a second touch. The office team follows up on open quotes after two days, drafts polite invoice reminders every 7 days, and sends the owner a 7 AM brief of today's jobs, overdue invoices, and items waiting on them.",
+    tasks: [
+      {
+        title: "Quotes at 2 days",
+        detail:
+          "Move-out, recurring, and one-time quotes with no reply get a draft check-in. Booked jobs are left alone.",
+        agent: "quote-follow-up",
+      },
+      {
+        title: "Unpaid cleans",
+        detail:
+          "Past-due invoices get a polite reminder draft every 7 days. Disputes are flagged instead of nudged again.",
+        agent: "invoice-chasing",
+      },
+      {
+        title: "The 7 AM brief",
+        detail:
+          "Today's jobs, overdue invoices, and anything waiting on the owner, in one morning note.",
+        agent: "owner-brief",
+      },
+      {
+        title: "Overnight booking mail",
+        detail:
+          "New requests and reschedules are sorted so the office sees the urgent ones first.",
+        agent: "inbox",
+      },
+    ],
+    tools: ["Jobber", "Housecall Pro", "Gmail", "QuickBooks", "Google Calendar"],
+    boundary:
+      "The crew does not invent a price, promise a crew size, or tell a client a site is safe to enter. Those calls stay with you.",
+  },
+  {
+    slug: "clinics",
+    name: "Clinics",
+    strapline: "Unscheduled treatment, patient balances, and a front-desk morning that starts quiet.",
+    summary:
+      "A clinic front desk loses the morning to balances, unscheduled treatment, and mail that could have been sorted at dawn. The office team drafts quote or treatment-plan follow-up, prepares polite balance reminders, and sends the owner a 7 AM brief. Clinical decisions stay in the exam room.",
+    tasks: [
+      {
+        title: "Unscheduled treatment follow-up",
+        detail:
+          "Patients who were given a plan and have not booked get a draft note two days later, in the voice of the front desk.",
+        agent: "quote-follow-up",
+      },
+      {
+        title: "Patient balances",
+        detail:
+          "Reminder drafts for balances the office has already billed, every 7 days, in a front-desk tone.",
+        agent: "invoice-chasing",
+      },
+      {
+        title: "The 7 AM brief",
+        detail:
+          "Today's visits, overdue balances, and items waiting on the owner or the office manager.",
+        agent: "owner-brief",
+      },
+      {
+        title: "New-patient mail",
+        detail:
+          "Appointment requests and records requests are split. Urgent clinical mail is flagged, not answered as advice.",
+        agent: "inbox",
+      },
+    ],
+    tools: ["Gmail", "Outlook", "Dentrix", "Open Dental", "Google Calendar"],
+    boundary:
+      "The crew does not diagnose, recommend treatment, or tell a patient what a plan will pay. Clinical and coverage judgment stays with the practice.",
+  },
+  {
+    slug: "agencies",
+    name: "Agencies",
+    strapline: "Proposals that went quiet, retainers that sat, and a morning brief for the owner.",
+    summary:
+      "An agency loses cash in the gap between a sent proposal and a paid invoice. The office team follows up on open proposals after two days, drafts polite reminders on unpaid invoices every 7 days, and sends a 7 AM brief of today's work, overdue invoices, and items waiting on the owner.",
+    tasks: [
+      {
+        title: "Proposals at 2 days",
+        detail:
+          "Open proposals with no reply get a draft check-in. Won and lost work is left alone.",
+        agent: "quote-follow-up",
+      },
+      {
+        title: "Unpaid retainers and invoices",
+        detail:
+          "Past-due invoices get a polite reminder draft every 7 days. Scope disputes are flagged.",
+        agent: "invoice-chasing",
+      },
+      {
+        title: "The 7 AM brief",
+        detail:
+          "Today's deadlines, overdue invoices, and decisions waiting on the owner.",
+        agent: "owner-brief",
+      },
+      {
+        title: "The Monday pipeline note",
+        detail:
+          "What moved, what stalled, and what is missing a next step, written from the CRM you already use.",
+        agent: "crm",
+      },
+    ],
+    tools: ["Gmail", "HubSpot", "QuickBooks", "Google Sheets", "Slack"],
+    boundary:
+      "The crew does not sign a proposal, change a retainer, or publish client work. Those decisions stay with the owner.",
+  },
+  {
+    slug: "property-managers",
+    name: "Property managers",
+    strapline: "Vendor quotes, owner invoices, and a morning list of what is waiting.",
+    summary:
+      "A property manager's morning is work orders, vendor quotes, and invoices that sat. The office team follows up on open vendor or owner quotes after two days, drafts polite invoice reminders every 7 days, and sends a 7 AM brief of today's jobs, overdue invoices, and items waiting on the manager.",
+    tasks: [
+      {
+        title: "Vendor and owner quotes at 2 days",
+        detail:
+          "Open quotes with no reply get a draft check-in. Approved work is left alone.",
+        agent: "quote-follow-up",
+      },
+      {
+        title: "Unpaid invoices",
+        detail:
+          "Past-due owner or tenant invoices get a polite reminder draft every 7 days. Disputes are flagged.",
+        agent: "invoice-chasing",
+      },
+      {
+        title: "The 7 AM brief",
+        detail:
+          "Today's jobs, overdue invoices, and items waiting on the manager.",
+        agent: "owner-brief",
+      },
+      {
+        title: "Work-order mail",
+        detail:
+          "Urgent repairs are separated from routine vendor mail so the morning starts with the right pile.",
+        agent: "inbox",
+      },
+    ],
+    tools: ["Gmail", "Outlook", "QuickBooks", "AppFolio", "Buildium"],
+    boundary:
+      "The crew does not approve a repair, change a rent amount, or give legal advice about a lease. Those calls stay with the manager.",
+  },
 ] as const;
 
 export type Industry = (typeof industries)[number];

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { brand } from "@/config/brand";
-import { formatMonthly, plans } from "@/content/pricing";
+import { formatMonthly, formatSetup, plans } from "@/content/pricing";
 
 export const metadata: Metadata = {
   title: "Terms",
@@ -26,20 +26,21 @@ export default function TermsPage() {
         </p>
         <h2 className="font-serif text-2xl text-ink">The service</h2>
         <p>
-          We configure AI agents to do repeatable computer work inside tools you
-          already use: inbox triage, lead follow-up, CRM updates, invoice
-          reminders, review requests, research, reporting, social drafts, and
-          data entry. You choose two, four, or six roles. Full Crew also
-          includes one custom workflow scoped in writing.
+          We configure a 3-agent AI office team to do repeatable computer work
+          inside tools you already use: quote follow-up, invoice chasing, and a
+          7 AM owner brief. Office Team Plus adds inbox and CRM. Full Crew adds
+          reviews and research, plus one custom workflow scoped in writing.
         </p>
         <h2 className="font-serif text-2xl text-ink">Setup and the guarantee</h2>
         <p>{brand.guarantee}</p>
         <h2 className="font-serif text-2xl text-ink">Approval</h2>
         <p>
-          Emails, texts, review replies, social posts, and invoice reminders are
-          drafts until a person on your team sends them. Writes inside a tool
-          you already use happen only in the fields you approve, and you can
-          turn them off. You remain responsible for what you approve.
+          Nothing sends money, signs a contract, or messages a customer in a
+          new way until the owner approves the template or the action. Emails,
+          texts, review replies, social posts, and invoice reminders are drafts
+          until a person on your team sends them. Writes inside a tool you
+          already use happen only in the fields you approve, and you can turn
+          them off. You remain responsible for what you approve.
         </p>
         <h2 className="font-serif text-2xl text-ink">What we will not do</h2>
         <p>
@@ -50,10 +51,10 @@ export default function TermsPage() {
         </p>
         <h2 className="font-serif text-2xl text-ink">Fees</h2>
         <p>
-          Display prices are {plans.map((plan) => `${plan.name} ${formatMonthly(plan.price)} per month`).join(", ")}
+          Display prices are {plans.map((plan) => `${plan.name} ${formatSetup(plan.setupFee)} setup and ${formatMonthly(plan.price)} per month`).join(", ")}
           . This website does not take payment and does not start a
-          subscription. Scope and billing are confirmed in writing before anything is billed. The
-          service is month to month. Cancel before the next billing date and
+          subscription. Scope and billing are confirmed in writing before anything is billed. After
+          setup, the service is month to month. Cancel before the next billing date and
           you are not billed again. There is no annual contract.
         </p>
         <h2 className="font-serif text-2xl text-ink">Examples on the site</h2>

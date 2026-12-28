@@ -1,7 +1,7 @@
 import { plans } from "@/content/pricing";
 
 const planIds = new Set<string>(plans.map((plan) => plan.id));
-const sourceIds = new Set(["website", "task-audit"]);
+const sourceIds = new Set(["website", "task-audit", "recovery"]);
 
 export type IntakePayload = {
   business: string;

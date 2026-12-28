@@ -15,8 +15,8 @@ export function SiteFooter() {
             <span className="font-serif text-xl">{brand.name}</span>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-6 text-paper/80">
-            A done-for-you crew of AI agents for the computer work a small
-            business keeps meaning to get to. Run by {brand.owner}.
+            A 3-agent AI office team for collected invoices, closed quotes, and
+            quiet mornings. Run by {brand.owner}.
           </p>
           <div className="mt-6">
             <p className="text-xs font-semibold tracking-[0.16em] text-brass-soft uppercase">
@@ -46,7 +46,7 @@ export function SiteFooter() {
 
         <div>
           <p className="text-xs font-semibold tracking-[0.16em] text-brass-soft uppercase">
-            Crew
+            Office team and crew
           </p>
           <ul className="mt-3 space-y-2 text-sm">
             {agents.map((agent) => (
@@ -79,6 +79,11 @@ export function SiteFooter() {
             ))}
           </ul>
           <ul className="mt-6 space-y-2 text-sm">
+            <li>
+              <Link href="/recovery" className="hover:text-brass-soft">
+                Recovery calculator
+              </Link>
+            </li>
             <li>
               <Link href="/task-audit" className="hover:text-brass-soft">
                 Free task audit

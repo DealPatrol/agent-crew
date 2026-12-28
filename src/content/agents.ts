@@ -1,4 +1,156 @@
-export const agents = [
+export const officeTeam = [
+  {
+    slug: "quote-follow-up",
+    title: "Quote Follow-Up Agent",
+    strapline: "Follows up on every open quote 2 days after it is sent.",
+    summary:
+      "Open quotes go quiet because the owner is on the job, not because the customer said no. Two days after a quote is sent, this agent drafts a short check-in that names the job and the amount. Booked work, declined work, and anyone who asked for space are left alone. You approve the template once, then approve each send until you say otherwise.",
+    tasks: [
+      {
+        title: "The 2-day check-in",
+        detail:
+          "Every quote still open two days after it went out gets a draft follow-up, with the job, the amount, and the date it was sent.",
+      },
+      {
+        title: "A list, not a pile",
+        detail:
+          "Open quotes are lined up by age and amount so you can see which ones need a call instead of another email.",
+      },
+      {
+        title: "Stop rules",
+        detail:
+          "A reply, a booked job, a declined quote, or a request to wait ends the sequence. Nobody is nudged after they have answered.",
+      },
+      {
+        title: "Questions that need you",
+        detail:
+          "Price changes, scope questions, and anything that sounds like a negotiation are flagged. The agent does not rewrite the quote.",
+      },
+    ],
+    tools: ["Gmail", "Outlook", "Jobber", "Housecall Pro", "HubSpot", "QuickBooks"],
+    day: [
+      "Quotes sent two days ago are matched against replies and booked jobs.",
+      "Follow-up drafts sit in the queue for the person who owns sales.",
+      "Quotes that asked a real question are at the top of the morning brief.",
+    ],
+    approval:
+      "The first template waits for the owner. After that, each follow-up stays a draft until a person sends it, unless you later approve that exact template in writing. The agent never changes a price and never signs a quote.",
+    industries: [
+      "hvac",
+      "plumbing",
+      "roofing",
+      "cleaners",
+      "clinics",
+      "agencies",
+      "property-managers",
+      "real-estate",
+      "insurance",
+      "dental",
+    ],
+  },
+  {
+    slug: "invoice-chasing",
+    title: "Invoice Chasing Agent",
+    strapline: "Sends polite reminders on unpaid invoices every 7 days.",
+    summary:
+      "Money sits because nobody wants to write the awkward email. Every 7 days, unpaid invoices get a polite reminder draft with the invoice number and the balance. Disputes, promises to pay, and anything that looks like a collections threat are flagged for a person. Amounts stay as they are in your books.",
+    tasks: [
+      {
+        title: "The 7-day reminder",
+        detail:
+          "Unpaid invoices get a polite draft every 7 days, with the invoice number, the balance, and how to pay through the tool you already use.",
+      },
+      {
+        title: "Aging, grouped",
+        detail:
+          "What is current, what is a week late, and what has sat longer are listed so the owner sees the cash, not a spreadsheet hunt.",
+      },
+      {
+        title: "Disputes and promises",
+        detail:
+          "If a customer says the bill is wrong or names a date they will pay, reminders pause and a person decides.",
+      },
+      {
+        title: "Nothing creative with money",
+        detail:
+          "The agent does not take a card, change an amount, add a fee, or threaten anyone. Payment stays in your invoicing tool.",
+      },
+    ],
+    tools: ["QuickBooks", "Xero", "FreshBooks", "Jobber", "Gmail", "Outlook"],
+    day: [
+      "Unpaid invoices that hit the 7-day mark are matched to the reminder schedule.",
+      "Drafts wait for the person who owns billing.",
+      "Promised payments and disputes are named in the morning brief.",
+    ],
+    approval:
+      "The reminder template waits for the owner before the first send. After that, reminders stay drafts until a person sends them, unless you later approve that exact template in writing. The agent never collects a payment and never changes what the customer owes.",
+    industries: [
+      "hvac",
+      "plumbing",
+      "roofing",
+      "cleaners",
+      "clinics",
+      "agencies",
+      "property-managers",
+      "law-firms",
+      "dental",
+      "accounting",
+    ],
+  },
+  {
+    slug: "owner-brief",
+    title: "7 AM Daily Owner Brief Agent",
+    strapline: "A morning summary of today's jobs, overdue invoices, and items waiting on you.",
+    summary:
+      "The morning should start with a short list, not a scavenger hunt. At 7 AM the brief names today's jobs, overdue invoices, open quotes, and anything waiting on the owner. It is a read for you. It does not message customers.",
+    tasks: [
+      {
+        title: "Today's jobs",
+        detail:
+          "The day's booked work, with the address or the client, pulled from the calendar or job system you already use.",
+      },
+      {
+        title: "Overdue invoices",
+        detail:
+          "Unpaid invoices, the balance, and whether a reminder is waiting on approval.",
+      },
+      {
+        title: "Waiting on the owner",
+        detail:
+          "Quote questions, disputes, and drafts that need a yes before anything leaves the building.",
+      },
+      {
+        title: "A quiet morning",
+        detail:
+          "If nothing needs you, the brief says so in one line. It does not invent work to look busy.",
+      },
+    ],
+    tools: ["Gmail", "Outlook", "Google Calendar", "Jobber", "QuickBooks", "Slack"],
+    day: [
+      "Overnight jobs, invoices, and quote replies are gathered before 7 AM.",
+      "The brief lands where you asked: email, or the channel you already read.",
+      "Anything that needs a decision is listed first, with the draft attached.",
+    ],
+    approval:
+      "The brief is for the owner. It does not email customers. Any customer message named in the brief still waits at the approval gate.",
+    industries: [
+      "hvac",
+      "plumbing",
+      "roofing",
+      "cleaners",
+      "clinics",
+      "agencies",
+      "property-managers",
+      "law-firms",
+      "real-estate",
+      "insurance",
+      "dental",
+      "accounting",
+    ],
+  },
+] as const;
+
+export const crewRoles = [
   {
     slug: "inbox",
     title: "Inbox Coordinator",
@@ -52,7 +204,7 @@ export const agents = [
       {
         title: "Quiet estimates",
         detail:
-          "Proposals with no reply after the window you set are listed, with a short nudge drafted.",
+          "Proposals with no reply after the window you set are listed, with a short nudge drafted. The office team's Quote Follow-Up Agent uses a 2-day window unless you set another.",
       },
       {
         title: "Reminders",
@@ -139,7 +291,7 @@ export const agents = [
       {
         title: "Reminder drafts",
         detail:
-          "Past-due notes at the days you set, written as a polite ask with the invoice number and the balance.",
+          "Past-due notes at the days you set, written as a polite ask with the invoice number and the balance. The office team's Invoice Chasing Agent uses every 7 days unless you set another cadence.",
       },
       {
         title: "Aging list",
@@ -252,6 +404,8 @@ export const agents = [
     ],
   },
 ] as const;
+
+export const agents = [...officeTeam, ...crewRoles] as const;
 
 export type Agent = (typeof agents)[number];
 export type AgentSlug = Agent["slug"];

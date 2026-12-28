@@ -2,12 +2,12 @@ import { ImageResponse } from "next/og";
 
 import { brand } from "@/config/brand";
 
-export const alt = `${brand.name}: an AI team that does the busywork, set up for you in 7 days`;
+export const alt = `${brand.name}: collected invoices, closed quotes, and quiet mornings`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
-  const prices = "Starter $497  ·  Growth $997  ·  Full Crew $1,497";
+  const prices = "Office Team $1,000 + $500/mo  ·  Plus $2,000 + $1,000/mo  ·  Full $3,000 + $1,500/mo";
   return new ImageResponse(
     (
       <div
@@ -27,7 +27,7 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 68, lineHeight: 1.05 }}>
-            Hire an AI team that does the busywork
+            Collected invoices, closed quotes, quiet mornings
           </div>
           <div style={{ display: "flex", marginTop: 24, fontSize: 32, color: "#e6b15a" }}>
             {`Set up for you in ${brand.setupDays} days`}

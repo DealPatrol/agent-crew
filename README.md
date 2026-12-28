@@ -1,6 +1,6 @@
 # Agent Crew
 
-Marketing and intake site for a done-for-you AI crew that handles small-business computer work. The product name lives in `src/config/brand.ts`.
+Marketing and intake site for a done-for-you 3-agent AI office team: quote follow-up, invoice chasing, and a 7 AM owner brief. The product name lives in `src/config/brand.ts`.
 
 ```bash
 npm install
@@ -18,9 +18,10 @@ npm run build
 
 | Path | Purpose |
 | --- | --- |
-| `/` | Home: offer, crew, how it works, examples, guarantee, pricing, FAQ |
-| `/agents/[role]` | One page per crew role |
-| `/industries/[industry]` | HVAC, plumbing, roofing, law firms, real estate, insurance, dental, accounting |
+| `/` | Home: office team, recovery calculator, approval gate, ROI sample, pricing, FAQ |
+| `/recovery` | Unpaid invoice and open quote recovery calculator, then a link into intake |
+| `/agents/[role]` | One page per office-team or crew role |
+| `/industries/[industry]` | HVAC, plumbing, roofing, law firms, real estate, insurance, dental, accounting, cleaners, clinics, agencies, property managers |
 | `/intake` | Intake form. Shows a crew plan on submit, posts to `/api/intake` |
 | `/task-audit` | Hours and dollar estimate, then a link into intake |
 | `/privacy` | Privacy notes |
@@ -29,9 +30,9 @@ npm run build
 | `/robots.txt` | Allows the site, blocks `/api/` |
 | `/opengraph-image` | Social image (also used as the Twitter image) |
 
-Role slugs: `inbox`, `follow-up`, `crm`, `collections`, `reviews`, `research`.
+Role slugs: `quote-follow-up`, `invoice-chasing`, `owner-brief`, `inbox`, `follow-up`, `crm`, `collections`, `reviews`, `research`.
 
-Industry slugs: `hvac`, `plumbing`, `roofing`, `law-firms`, `real-estate`, `insurance`, `dental`, `accounting`.
+Industry slugs: `hvac`, `plumbing`, `roofing`, `law-firms`, `real-estate`, `insurance`, `dental`, `accounting`, `cleaners`, `clinics`, `agencies`, `property-managers`.
 
 ## Environment
 

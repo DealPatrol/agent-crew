@@ -12,7 +12,7 @@ function organization() {
     url: siteUrl,
     description: brand.description,
     image: absoluteUrl("/opengraph-image"),
-    priceRange: `$${plans[0].price}-$${plans[plans.length - 1].price}/mo`,
+    priceRange: `$${plans[0].setupFee}-$${plans[plans.length - 1].setupFee} setup + $${plans[0].price}-$${plans[plans.length - 1].price}/mo`,
     ...(contactEmail ? { email: contactEmail } : {}),
     founder: {
       "@type": "Person",
@@ -27,7 +27,7 @@ function offers() {
     name: plan.name,
     price: plan.price.toFixed(2),
     priceCurrency: "USD",
-    description: plan.blurb,
+    description: `${plan.blurb} ${plan.setupFee} setup, ${plan.price} per month.`,
     url: absoluteUrl(`/intake?plan=${plan.id}`),
   }));
 }
@@ -41,7 +41,7 @@ export function homeJsonLd() {
         "@type": "Service",
         "@id": `${siteUrl}/#service`,
         name: brand.name,
-        serviceType: "Done-for-you AI agent team for small businesses",
+        serviceType: "Done-for-you 3-agent AI office team for high-admin businesses",
         description: brand.description,
         url: siteUrl,
         provider: { "@id": `${siteUrl}/#organization` },

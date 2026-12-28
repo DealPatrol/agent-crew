@@ -28,7 +28,12 @@ async function IntakeWithQuery({
     task2: first(query.task2),
     task3: first(query.task3),
     plan: first(query.plan),
-    source: first(query.source) === "task-audit" ? "task-audit" : "website",
+    source:
+      first(query.source) === "task-audit"
+        ? "task-audit"
+        : first(query.source) === "recovery"
+          ? "recovery"
+          : "website",
     submitted: first(query.submitted) === "1",
   };
   return <IntakeForm initial={initial} />;
@@ -46,9 +51,13 @@ export default function IntakePage({ searchParams }: PageProps<"/intake">) {
       <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
         Business, tools, and the top tasks. You see a suggested crew and price as
         soon as you send, then a written scope by email. No sales call.
-        Not sure which tasks are worth it?{" "}
+        Start with unpaid invoices and open quotes on the{" "}
+        <Link href="/recovery" className="font-semibold text-forest underline decoration-forest/30 underline-offset-4">
+          recovery calculator
+        </Link>
+        , or run the{" "}
         <Link href="/task-audit" className="font-semibold text-forest underline decoration-forest/30 underline-offset-4">
-          Run the free task audit
+          free task audit
         </Link>
         .
       </p>

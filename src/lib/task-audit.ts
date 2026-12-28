@@ -51,7 +51,7 @@ export function summarizeAudit(
   const monthlyValue = annualValue / 12;
   const count = rows.length;
   const tier =
-    count === 0 ? null : count <= 2 ? "starter" : count <= 4 ? "growth" : "full";
+    count === 0 ? null : count <= 3 ? "starter" : count <= 5 ? "growth" : "full";
 
   return {
     rows,

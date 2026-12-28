@@ -1,5 +1,5 @@
 import { agents } from "@/content/agents";
-import { formatMonthly, getPlan, plans, type Plan } from "@/content/pricing";
+import { formatMonthly, formatSetup, getPlan, plans, type Plan } from "@/content/pricing";
 
 /**
  * Turns the tasks a visitor typed into a written crew plan: which role takes
@@ -11,10 +11,13 @@ import { formatMonthly, getPlan, plans, type Plan } from "@/content/pricing";
 type AgentSlug = (typeof agents)[number]["slug"];
 
 const keywords: Record<AgentSlug, string[]> = {
+  "quote-follow-up": ["quote", "estimate", "proposal", "follow up", "follow-up", "2 day", "two day"],
+  "invoice-chasing": ["invoice", "unpaid", "overdue", "past due", "chase", "reminder", "receivable", "7 day"],
+  "owner-brief": ["brief", "7 am", "7am", "morning", "daily summary", "owner brief"],
   inbox: ["inbox", "email", "e-mail", "mail", "reply", "replies", "triage", "outlook", "gmail", "sort"],
-  "follow-up": ["lead", "follow", "estimate", "quote", "missed call", "prospect", "callback", "inquir", "booking", "appointment", "web form"],
+  "follow-up": ["lead", "follow", "missed call", "prospect", "callback", "inquir", "booking", "appointment", "web form"],
   crm: ["crm", "pipeline", "hubspot", "salesforce", "record", "log ", "logging", "notes", "stage", "jobber", "servicetitan", "housecall", "clio", "matter", "contact"],
-  collections: ["invoice", "payment", "collect", "overdue", "unpaid", "billing", "aging", "receivable", "quickbooks", "xero", "past due"],
+  collections: ["payment", "collect", "billing", "aging", "quickbooks", "xero"],
   reviews: ["review", "rating", "testimonial", "reputation", "google business", "yelp", "feedback"],
   research: ["research", "report", "social", "spreadsheet", "data entry", "post", "memo", "sheet", "listing", "market", "content", "summary"],
 };
@@ -51,8 +54,8 @@ function matchRole(task: string): (typeof agents)[number] | null {
 }
 
 function tierFor(roleCount: number, hasCustom: boolean): Plan {
-  if (hasCustom || roleCount > 4) return plans[2];
-  if (roleCount > 2) return plans[1];
+  if (hasCustom || roleCount > 5) return plans[2];
+  if (roleCount > 3) return plans[1];
   return plans[0];
 }
 
@@ -116,7 +119,7 @@ export function unmatchedLabel(plan: CrewPlan): string {
 
 export function crewPlanText(plan: CrewPlan): string {
   const lines = [
-    `Suggested crew: ${plan.plan.name}, ${formatMonthly(plan.plan.price)} a month (${plan.plan.agents} agents)`,
+    `Suggested crew: ${plan.plan.name}, ${formatSetup(plan.plan.setupFee)} setup + ${formatMonthly(plan.plan.price)} a month (${plan.plan.agents} agents)`,
     plan.planReason,
     "",
     "Who takes each task:",
