@@ -2,8 +2,8 @@ import { brand } from "@/config/brand";
 import { ButtonLink } from "@/components/button-link";
 
 export function CtaBand({
-  title = "Tell us the three tasks. We will tell you which crew fits.",
-  body = "No sales call. Send the tasks, see your suggested crew and price on the spot, and get a written scope by email. Nothing sends until a person on your team approves it.",
+  title = "Start with the invoices and quotes already on the table.",
+  body = "No sales call. Put in your numbers, see a suggested office team and price, and get a written scope by email. Nothing sends money, signs a contract, or messages a customer in a new way until you approve it.",
 }: {
   title?: string;
   body?: string;
@@ -19,14 +19,14 @@ export function CtaBand({
           <p className="mt-4 text-base leading-7 text-paper/80">{body}</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/intake" variant="brass">
-            Get my crew plan
+          <ButtonLink href="/intake?plan=starter" variant="brass">
+            Get the office team
           </ButtonLink>
           <ButtonLink
-            href="/task-audit"
+            href="/recovery"
             className="border border-white/20 bg-transparent text-paper hover:bg-white/10"
           >
-            Audit the hours
+            Estimate the cash
           </ButtonLink>
         </div>
       </div>

@@ -46,7 +46,7 @@ export default async function AgentPage({ params }: PageProps<"/agents/[role]">)
         <Crumbs
           items={[
             { href: "/", label: "Home" },
-            { href: "/#crew", label: "Crew" },
+            { href: "/#crew", label: "Office team" },
             { label: agent.title },
           ]}
         />

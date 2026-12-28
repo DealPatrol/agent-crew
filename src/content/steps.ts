@@ -1,35 +1,35 @@
 export const steps = [
   {
     n: "01",
-    title: "Send the tasks, get a plan",
-    body: "Name the tools and the three tasks that eat the week. You see a suggested crew and price on the spot, then a written scope by email: which roles fit and what access we need. No sales call.",
+    title: "Start with your numbers",
+    body: "Put unpaid invoices and open quotes into the recovery calculator, or name the tasks that eat the week. You see a suggested office team and price on the spot, then a written scope by email. No sales call.",
   },
   {
     n: "02",
-    title: "We set it up on your tools",
-    body: "The crew is configured inside the accounts you already use. You keep the logins. It is working within 7 days of the access we agree in writing.",
+    title: "Approve the templates, then we set it up",
+    body: "You approve the quote follow-up, the invoice reminder, and anything else that would message a customer. The crew is configured inside the accounts you already use. You keep the logins. It is working within 7 days of the access we agree in writing.",
   },
   {
     n: "03",
-    title: "A weekly report",
-    body: "You get a short report: what the crew handled, what is waiting on approval, and what needs a decision from you.",
+    title: "A 1-page monthly ROI report",
+    body: "Each month you get one page: tasks completed, hours saved, and money collected. That is how you see whether the office team is earning its retainer.",
   },
 ] as const;
 
 export const examples = [
   {
-    setting: "HVAC company, six technicians",
-    title: "The morning inbox became a twelve-minute review",
-    body: "The Inbox Coordinator sorted overnight mail into urgent, waiting, and already handled, and left reply drafts. The owner approved two and discarded one. Nothing left the building on its own.",
+    setting: "Contracting company",
+    title: "Open quotes got a 2-day draft, not a forgotten estimate",
+    body: "The Quote Follow-Up Agent lined up every quote still open two days after it went out and drafted a short check-in. The owner approved the template, then approved the sends. Nothing left the building on its own.",
   },
   {
-    setting: "Plumbing company",
-    title: "Web leads got a same-day draft, not a same-week callback",
-    body: "The Lead Follow-up Specialist prepared a first reply for every form and missed call, with the address and the job type pulled out of the thread. A dispatcher approved them before they sent.",
+    setting: "Cleaning company",
+    title: "Unpaid invoices got a polite 7-day reminder",
+    body: "The Invoice Chasing Agent drafted a reminder with the invoice number and the balance. Disputed extras were flagged instead of nudged again. A person sent the notes. Amounts stayed as they were in the books.",
   },
   {
-    setting: "Four-lawyer firm",
-    title: "Monday started with the matters already written down",
-    body: "The CRM Steward put consult notes into the matter file, and the Research Analyst turned the week's open items into a one-page memo. Attorneys still decided what went to a client.",
+    setting: "Clinic front office",
+    title: "The morning started with a 7 AM brief",
+    body: "The Owner Brief Agent listed today's jobs, overdue invoices, and items waiting on the owner. Customer messages named in the brief still waited for approval.",
   },
 ] as const;

@@ -7,8 +7,8 @@ import { DetailsMenu } from "@/components/details-menu";
 import { Mark } from "@/components/mark";
 
 const links = [
-  { href: "/#crew", label: "The crew" },
-  { href: "/#how", label: "How it works" },
+  { href: "/#crew", label: "Office team" },
+  { href: "/recovery", label: "Recovery" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/task-audit", label: "Task audit" },
 ];
@@ -48,7 +48,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </DetailsMenu>
-          <ButtonLink href="/intake">Get my crew plan</ButtonLink>
+          <ButtonLink href="/intake?plan=starter">Get the office team</ButtonLink>
         </nav>
 
         <DetailsMenu
@@ -80,8 +80,8 @@ export function SiteHeader() {
               </Link>
             ))}
             <div className="px-3 pt-3">
-              <ButtonLink href="/intake" className="w-full">
-                Get my crew plan
+              <ButtonLink href="/intake?plan=starter" className="w-full">
+                Get the office team
               </ButtonLink>
             </div>
           </div>

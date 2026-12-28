@@ -1,8 +1,13 @@
 export const faqs = [
   {
+    question: "What am I actually buying?",
+    answer:
+      "Collected invoices, closed quotes, and quieter mornings. The core offer is a 3-agent AI office team: quote follow-up 2 days after a quote is sent, polite invoice reminders every 7 days, and a 7 AM brief of today's jobs, overdue invoices, and items waiting on you. You can add inbox, CRM, reviews, and research if you want the rest of the back office.",
+  },
+  {
     question: "Does a person approve messages before they send?",
     answer:
-      "Yes. Customer emails, text messages, review replies, and invoice reminders are drafted for someone on your team to approve. The crew does not hit send. Notes inside a tool you already use, such as a CRM field, are written only when you agree to that in the written scope, and you can turn that off.",
+      "Yes. That is the human approval gate. Nothing sends money, signs a contract, or messages a customer in a new way until the owner approves the template or the action. Customer emails, text messages, review replies, and invoice reminders are drafts for someone on your team. The crew does not hit send on its own.",
   },
   {
     question: "Is my business data safe?",
@@ -12,12 +17,17 @@ export const faqs = [
   {
     question: "Can I cancel anytime?",
     answer:
-      "Yes. The service is month to month. Cancel before the next billing date and you are not billed again. There is no annual contract.",
+      "Yes. After the setup fee, the service is month to month. Cancel before the next billing date and you are not billed again. There is no annual contract.",
   },
   {
     question: "What does the 7-day guarantee cover?",
     answer:
       "Your crew is working inside your tools within 7 days of kickoff, or the first month is free. The clock starts once we have the access we agreed in writing. If a tool cannot be connected, we say so before the clock starts.",
+  },
+  {
+    question: "How does pricing work?",
+    answer:
+      "Each tier has a one-time setup fee and a monthly retainer. Office Team is $1,000 setup and $500 a month. Office Team Plus is $2,000 setup and $1,000 a month. Full Crew is $3,000 setup and $1,500 a month. This site does not take payment. Scope is confirmed in writing before anything is billed.",
   },
   {
     question: "Which tools can you connect?",
@@ -32,7 +42,7 @@ export const faqs = [
   {
     question: "Who actually sets this up?",
     answer:
-      "People do. You are not buying a login and a tutorial. The intake form and a written scope by email define the work. Then the team sets the agents up on your tools and sends a weekly report.",
+      "People do. You are not buying a login and a tutorial. The intake form and a written scope by email define the work. Then the team sets the agents up on your tools and sends a monthly ROI report: tasks completed, hours saved, and money collected.",
   },
   {
     question: "What if my task is not on the list?",
@@ -42,7 +52,7 @@ export const faqs = [
   {
     question: "How is this different from software?",
     answer:
-      "Software waits for your staff to run it. This is a done-for-you service. The monthly price covers the crew and the setup, not another seat in a tool you have to configure yourself.",
+      "Software waits for your staff to run it. This is a done-for-you service. The setup fee and monthly retainer cover the office team and the running of it, not another seat in a tool you have to configure yourself.",
   },
   {
     question: "Will this replace my office manager?",

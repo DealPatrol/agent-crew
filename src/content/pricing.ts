@@ -1,48 +1,51 @@
 export const plans = [
   {
     id: "starter",
-    name: "Starter Crew",
-    price: 497,
-    agents: 2,
-    featured: false,
-    blurb: "Two agents on the two jobs that eat the week.",
+    name: "Office Team",
+    price: 500,
+    setupFee: 1000,
+    agents: 3,
+    featured: true,
+    blurb: "The 3-agent office team: quotes, invoices, and the 7 AM brief.",
     includes: [
-      "Any 2 crew roles",
+      "Quote Follow-Up, Invoice Chasing, and 7 AM Owner Brief",
       "Setup on the tools you already use",
-      "Drafts wait until a person approves a send",
-      "A weekly written report",
+      "Human approval gate on templates and sends",
+      "A 1-page monthly ROI report",
       "Month to month, cancel anytime",
     ],
   },
   {
     id: "growth",
-    name: "Growth Crew",
-    price: 997,
-    agents: 4,
-    featured: true,
-    blurb: "Four agents, handing work to each other.",
+    name: "Office Team Plus",
+    price: 1000,
+    setupFee: 2000,
+    agents: 5,
+    featured: false,
+    blurb: "The office team, plus inbox and CRM so the morning stays quiet.",
     includes: [
-      "Any 4 crew roles",
-      "Follow-up, CRM, and inbox sharing one queue",
+      "The 3-agent office team",
+      "Inbox Coordinator and CRM Steward",
       "Setup on the tools you already use",
-      "Drafts wait until a person approves a send",
-      "A weekly written report",
+      "Human approval gate on templates and sends",
+      "A 1-page monthly ROI report",
       "Month to month, cancel anytime",
     ],
   },
   {
     id: "full",
     name: "Full Crew",
-    price: 1497,
-    agents: 6,
+    price: 1500,
+    setupFee: 3000,
+    agents: 7,
     featured: false,
-    blurb: "All six roles, plus one custom workflow.",
+    blurb: "The office team plus the rest of the back office, and one custom workflow.",
     includes: [
-      "All 6 crew roles",
+      "Office team plus inbox, CRM, reviews, and research",
       "One custom workflow, scoped in writing",
       "Setup on the tools you already use",
-      "Drafts wait until a person approves a send",
-      "A weekly written report",
+      "Human approval gate on templates and sends",
+      "A 1-page monthly ROI report",
       "Month to month, cancel anytime",
     ],
   },
@@ -62,4 +65,12 @@ export function formatMonthly(amount: number): string {
     currency: "USD",
     maximumFractionDigits: 0,
   }).format(amount);
+}
+
+export function formatSetup(amount: number): string {
+  return formatMonthly(amount);
+}
+
+export function formatPlanPrice(plan: Plan): string {
+  return `${formatSetup(plan.setupFee)} setup + ${formatMonthly(plan.price)}/mo`;
 }

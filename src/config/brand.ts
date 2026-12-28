@@ -33,10 +33,10 @@ export const brand = {
   name: "Agent Crew",
   owner: "Cole Collins",
   description:
-    "Done-for-you AI agents for small businesses. Inbox, follow-up, CRM, invoices, reviews, and research — set up on your tools in 7 days.",
-  hero: "Hire an AI team that does the busywork — set up for you in 7 days",
+    "A 3-agent AI office team for high-admin businesses. Quote follow-up, invoice chasing, and a 7 AM owner brief — set up on your tools in 7 days. You approve anything that sends.",
+  hero: "Collected invoices, closed quotes, and quiet mornings",
   setupDays: 7,
-  contentUpdated: "2026-12-20",
+  contentUpdated: "2026-12-28",
   guarantee:
     "If your crew is not working inside your tools within 7 days of kickoff, the first month is free. The clock starts once we have the access we agreed in writing. If a tool cannot be connected, we say so before the clock starts.",
   sisterBrands: [

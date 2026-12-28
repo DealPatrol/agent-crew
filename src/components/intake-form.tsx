@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 
 import { brand, contactEmail } from "@/config/brand";
-import { formatMonthly, getPlan, plans } from "@/content/pricing";
+import { formatMonthly, formatSetup, getPlan, plans } from "@/content/pricing";
 import { toolOptions } from "@/content/tools";
 import { buildCrewPlan, crewPlanText, splitTasks, unmatchedLabel } from "@/lib/crew-plan";
 import { payloadFromFormData, validateIntake, type IntakeData } from "@/lib/intake";
@@ -117,7 +117,7 @@ function PlanResult({
           <p className="mt-2 font-serif text-3xl tracking-tight">
             {plan.plan.name}{" "}
             <span className="font-sans text-lg font-medium text-muted">
-              {formatMonthly(plan.plan.price)}/mo · {plan.plan.agents} agents
+              {formatSetup(plan.plan.setupFee)} setup + {formatMonthly(plan.plan.price)}/mo · {plan.plan.agents} agents
             </span>
           </p>
           <p className="mt-2 text-sm leading-6 text-muted">{plan.planReason}</p>
@@ -256,8 +256,8 @@ export function IntakeForm({ initial }: { initial?: IntakeInitial }) {
 
       {chosen ? (
         <p className="mb-6 rounded-2xl bg-moss px-4 py-3 text-sm text-forest">
-          You are asking about the {chosen.name}, {formatMonthly(chosen.price)} a
-          month. You can change it below.
+          You are asking about the {chosen.name}, {formatSetup(chosen.setupFee)} setup
+          and {formatMonthly(chosen.price)} a month. You can change it below.
         </p>
       ) : null}
 
@@ -387,7 +387,7 @@ export function IntakeForm({ initial }: { initial?: IntakeInitial }) {
           <option value="">Not sure yet</option>
           {plans.map((plan) => (
             <option key={plan.id} value={plan.id}>
-              {plan.name} — {formatMonthly(plan.price)}/mo, {plan.agents} agents
+              {plan.name} — {formatSetup(plan.setupFee)} setup + {formatMonthly(plan.price)}/mo, {plan.agents} agents
             </option>
           ))}
         </select>

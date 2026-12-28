@@ -19,6 +19,10 @@ const audience: Record<string, string> = {
   insurance: "insurance agencies",
   dental: "dental offices",
   accounting: "accounting firms",
+  cleaners: "cleaning companies",
+  clinics: "clinics",
+  agencies: "agencies",
+  "property-managers": "property managers",
 };
 
 export function generateStaticParams() {

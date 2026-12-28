@@ -21,7 +21,7 @@ const fraunces = Fraunces({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${brand.name} — AI team for small-business busywork`,
+    default: `${brand.name} — collected invoices, closed quotes, quiet mornings`,
     template: `%s · ${brand.name}`,
   },
   description: brand.description,
